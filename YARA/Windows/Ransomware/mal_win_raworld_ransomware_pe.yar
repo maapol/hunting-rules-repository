@@ -1,3 +1,5 @@
+import "pe"
+
 rule Mal_WIN_RAWorld_Ransomware_PE {
         meta:
                 description = "Use to detect RA World ransomware."
@@ -18,6 +20,5 @@ rule Mal_WIN_RAWorld_Ransomware_PE {
                 $s10 = "we are ra world. this is finish" fullword wide
 
         condition:
-                uint16(0) == 0x5A4D and filesize >= 200KB and filesize <= 1MB and (5 of ($s*))
-
+                (pe.is_pe and pe.is_64bit()) and (filesize >= 200KB and filesize <= 1MB) and (5 of ($s*))
 }
